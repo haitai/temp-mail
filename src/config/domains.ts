@@ -3,6 +3,10 @@
 export const DOMAINS = [
 	{
 		owner: "None",
+		domain: "temp.hidns.co",
+	},
+	{
+		owner: "None",
 		domain: "594.de5.net",
 	},
 	{
@@ -29,10 +33,6 @@ export const DOMAINS = [
 		owner: "None",
 		domain: "from.sryze.cc",
 	},
-		{
-		owner: "None",
-		domain: "haitai.qzz.io",
-	},
 	{
 		owner: "None",
 		domain: "pigu.kdns.fr",
@@ -44,6 +44,14 @@ export const DOMAINS = [
 	{
 		owner: "None",
 		domain: "temp.ccwu.cc",
+	},
+	{
+		owner: "None",
+		domain: "wall.ipv64.net",
+	},
+	{
+		owner: "None",
+		domain: "xxssbb.ggff.net",
 	},
 ] satisfies {
 	owner: string;
