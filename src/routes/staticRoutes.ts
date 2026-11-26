@@ -908,7 +908,10 @@ function setupPresetEmail(email) {
 	
 	// 立即刷新一次收件箱
 	refreshInbox();
-	
+
+	// 已有邮箱时按钮切换为「重新生成邮箱」
+	updateGenerateButton();
+
 	showNotification('已设置邮箱地址: ' + email, 'success');
 }
 
@@ -1020,6 +1023,11 @@ function updateEmailUrl(email) {
 
 // 生成临时邮箱
 function generateEmail() {
+	// 已有邮箱时先清除，保证「重新生成」得到的是一个全新的随机地址
+	if (currentEmail) {
+		resetCurrentEmail();
+	}
+
 	let prefix = emailPrefixInput.value.trim();
 	let domain = emailDomainSelect.value;
 	
@@ -1063,7 +1071,10 @@ function generateEmail() {
 	
 	// 开始自动刷新
 	startAutoRefresh();
-	
+
+	// 已有邮箱时按钮切换为「重新生成邮箱」
+	updateGenerateButton();
+
 	// 显示成功消息
 	showNotification('邮箱生成成功！', 'success');
 }
@@ -1076,6 +1087,25 @@ function generateRandomPrefixString() {
 		randomString += chars.charAt(Math.floor(Math.random() * chars.length));
 	}
 	return randomString;
+}
+
+// 根据当前邮箱状态更新生成按钮文字
+function updateGenerateButton() {
+	if (!generateBtn) return;
+	generateBtn.textContent = currentEmail ? '重新生成邮箱' : '生成新邮箱';
+}
+
+// 清除当前邮箱状态（不删除服务器上的邮件，邮件仍由定时任务自动清理）
+function resetCurrentEmail() {
+	stopAutoRefresh();
+	clearEmailCache();
+	currentEmail = '';
+	emailPrefixInput.value = '';
+	emailDomainSelect.value = '';
+	emailInput.value = '';
+	emailUrlInput.value = '';
+	if (inboxList) inboxList.innerHTML = '';
+	if (emailCount) emailCount.textContent = '0 封邮件';
 }
 
 // 复制成功后切换图标为绿色对勾
@@ -1610,10 +1640,13 @@ function restoreEmailState() {
 		// 启用相关按钮
 		refreshBtn.disabled = false;
 		clearBtn.disabled = false;
-		
+
+		// 恢复的邮箱同样切换为「重新生成邮箱」
+		updateGenerateButton();
+
 		// 显示收件箱
 		showInbox();
-		
+
 		// 尝试恢复缓存的邮件数据
 		restoreEmailData();
 		
