@@ -47,10 +47,6 @@ export const DOMAINS = [
 	},
 	{
 		owner: "None",
-		domain: "wall.ipv64.net",
-	},
-	{
-		owner: "None",
 		domain: "xxssbb.ggff.net",
 	},
 ] satisfies {
